@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yöntem Koleji | Eğitimde Kalite ve Güven — Konya</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   ROOT & RESET
+════════════════════════════════════════ */
+:root {
+  --green-900: #0d2818;
+  --green-800: #14401e;
+  --green-700: #1a5c28;
+  --green-600: #237a34;
+  --green-500: #2e9c43;
+  --green-400: #4ab85c;
+  --green-300: #76cc87;
+  --green-100: #e6f4e9;
+  --green-50:  #f2faf4;
+  --gray-900: #111827;
+  --gray-800: #1f2937;
+  --gray-700: #374151;
+  --gray-500: #6b7280;
+  --gray-300: #d1d5db;
+  --gray-100: #f3f4f6;
+  --white: #ffffff;
+  --gold: #c9a84c;
+  --gold-light: #e8c97e;
+  --shadow-sm: 0 2px 8px rgba(13,40,24,0.08);
+  --shadow-md: 0 8px 32px rgba(13,40,24,0.12);
+  --shadow-lg: 0 20px 60px rgba(13,40,24,0.18);
+  --shadow-xl: 0 32px 80px rgba(13,40,24,0.24);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--gray-800);
+  background: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--gray-100); }
+::-webkit-scrollbar-thumb { background: var(--green-500); border-radius: 3px; }
+
+/* ════════════════════════════════════════
+   TYPOGRAPHY HELPERS
+════════════════════════════════════════ */
+.display {
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 1.1;
+}
+.overline {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--green-500);
+  display: flex; align-items: center; gap: 10px;
+}
+.overline::before {
+  content: ''; display: block;
+  width: 28px; height: 2px;
+  background: currentColor; border-radius: 1px;
+}
+
+/* ════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════ */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+  transition: var(--transition);
+}
+#navbar.scrolled {
+  background: rgba(13,40,24,0.96);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.25);
+  height: 62px;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 14px;
+}
+.nav-logo {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--green-500), var(--green-700));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 700; color: white;
+  box-shadow: 0 4px 12px rgba(46,156,67,0.4);
+  flex-shrink: 0;
+}
+.nav-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem; font-weight: 700;
+  color: white; line-height: 1.1;
+}
+.nav-tagline {
+  font-size: 0.65rem; color: var(--green-300);
+  letter-spacing: 0.06em; font-weight: 500;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.82rem; font-weight: 500;
+  padding: 8px 14px; border-radius: 8px;
+  transition: var(--transition); letter-spacing: 0.02em;
+}
+.nav-links a:hover {
+  color: white; background: rgba(255,255,255,0.12);
+}
+.nav-cta {
+  background: linear-gradient(135deg, var(--green-500), var(--green-400)) !important;
+  color: white !important; margin-left: 8px;
+  box-shadow: 0 4px 15px rgba(46,156,67,0.4);
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(46,156,67,0.5) !important; }
+
+.nav-hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 8px;
+}
+.nav-hamburger span {
+  width: 24px; height: 2px; background: white; border-radius: 1px;
+  transition: var(--transition);
+}
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+#hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(165deg, rgba(13,40,24,0.88) 0%, rgba(26,92,40,0.75) 40%, rgba(46,156,67,0.55) 100%),
+    url('https://images.unsplash.com/photo-1562774053-701939374585?w=1800&q=80') center/cover no-repeat;
+}
+
+/* geometric overlay shapes */
+.hero-shape-1 {
+  position: absolute; bottom: -80px; right: -80px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(46,156,67,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-shape-2 {
+  position: absolute; top: 20%; left: -100px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* diagonal bottom cut */
+.hero-cut {
+  position: absolute; bottom: -2px; left: 0; right: 0;
+  height: 120px; background: white;
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto;
+  padding: 140px 5% 120px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  color: white; font-size: 0.75rem; font-weight: 600;
+  padding: 8px 16px; border-radius: 30px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.hero-badge::before {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green-400); animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+.hero-title {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 700; color: white;
+  margin-bottom: 10px;
+}
+.hero-title .accent { color: var(--green-300); font-style: italic; }
+.hero-institution {
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  color: rgba(255,255,255,0.55);
+  font-weight: 400; letter-spacing: 0.04em;
+  margin-bottom: 28px;
+  text-transform: uppercase; font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.hero-desc {
+  font-size: 1.05rem; color: rgba(255,255,255,0.75);
+  line-height: 1.8; max-width: 480px; margin-bottom: 44px;
+}
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--green-500), var(--green-400));
+  color: white; padding: 16px 32px; border-radius: 50px;
+  font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em;
+  box-shadow: 0 8px 30px rgba(46,156,67,0.45);
+  transition: var(--transition); border: none; cursor: pointer;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(46,156,67,0.6);
+}
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3);
+  color: white; padding: 16px 32px; border-radius: 50px;
+  font-weight: 600; font-size: 0.9rem; backdrop-filter: blur(10px);
+  transition: var(--transition); cursor: pointer;
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.2); transform: translateY(-2px);
+}
+
+/* Stats in hero */
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-top: 50px;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px); border-radius: var(--radius-md);
+  padding: 22px 18px; text-align: center;
+}
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem; font-weight: 700; color: var(--green-300);
+  line-height: 1; display: block;
+}
+.hero-stat-lbl {
+  font-size: 0.72rem; color: rgba(255,255,255,0.6);
+  font-weight: 500; margin-top: 4px;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+
+/* Hero visual card */
+.hero-visual {
+  display: flex; flex-direction: column; gap: 16px;
+}
+.hero-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px); border-radius: var(--radius-lg);
+  padding: 28px; transition: var(--transition);
+}
+.hero-card:hover { background: rgba(255,255,255,0.13); transform: translateX(6px); }
+.hero-card-icon { font-size: 2rem; margin-bottom: 12px; }
+.hero-card h4 { color: white; font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+.hero-card p { color: rgba(255,255,255,0.65); font-size: 0.82rem; line-height: 1.6; }
+
+/* ════════════════════════════════════════
+   SECTION WRAPPERS
+════════════════════════════════════════ */
+.section { padding: 100px 5%; max-width: 1200px; margin: 0 auto; }
+.section-full { padding: 100px 5%; }
+.section-center { text-align: center; }
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700; color: var(--gray-900);
+  line-height: 1.15; margin-bottom: 20px;
+}
+.section-desc {
+  font-size: 1rem; color: var(--gray-500); line-height: 1.8;
+  max-width: 580px;
+}
+
+/* ════════════════════════════════════════
+   HAKKINDA
+════════════════════════════════════════ */
+#hakkinda { background: white; }
+.hakkinda-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  margin-top: 60px;
+}
+.hakkinda-img-wrap {
+  position: relative;
+}
+.hakkinda-img-main {
+  width: 100%; aspect-ratio: 4/3;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--green-100), var(--green-300));
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  display: flex; align-items: center; justify-content: center;
+}
+.hakkinda-img-main img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.img-placeholder {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 100%; height: 100%; gap: 12px;
+  color: var(--green-700); padding: 40px;
+}
+.img-placeholder .ph-icon { font-size: 4rem; }
+.img-placeholder span {
+  font-size: 0.85rem; font-weight: 600; opacity: 0.7;
+  text-align: center;
+}
+.hakkinda-badge-float {
+  position: absolute; bottom: -20px; right: -20px;
+  background: white; border-radius: var(--radius-lg);
+  padding: 18px 24px; box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; gap: 14px;
+}
+.hakkinda-badge-float .circle {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-500), var(--green-600));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; flex-shrink: 0;
+}
+.hakkinda-badge-float strong {
+  display: block; font-size: 1.4rem; color: var(--green-700);
+  font-family: 'Cormorant Garamond', serif; font-weight: 700;
+}
+.hakkinda-badge-float span { font-size: 0.75rem; color: var(--gray-500); font-weight: 500; }
+
+.hakkinda-content { display: flex; flex-direction: column; gap: 24px; }
+.hakkinda-content p {
+  font-size: 0.95rem; color: var(--gray-700); line-height: 1.85;
+}
+.hakkinda-pillars {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin-top: 12px;
+}
+.pillar {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--green-50); border: 1px solid var(--green-100);
+  border-radius: var(--radius-sm); padding: 14px;
+}
+.pillar-icon {
+  width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--green-500), var(--green-400));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.pillar h4 { font-size: 0.82rem; font-weight: 700; color: var(--green-800); margin-bottom: 2px; }
+.pillar p { font-size: 0.75rem; color: var(--gray-500); line-height: 1.5; }
+
+/* ════════════════════════════════════════
+   KURUCULAR
+════════════════════════════════════════ */
+#kurucular {
+  background: linear-gradient(160deg, var(--green-900) 0%, var(--green-800) 60%, #1a3a20 100%);
+  color: white;
+}
+#kurucular .section-title { color: white; }
+#kurucular .section-desc { color: rgba(255,255,255,0.6); }
+#kurucular .overline { color: var(--green-300); }
+
+.kurucular-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  margin-top: 60px;
+}
+.kurucu-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-xl); padding: 36px 28px;
+  text-align: center; transition: var(--transition);
+  position: relative; overflow: hidden;
+}
+.kurucu-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--green-400), var(--green-300));
+  transform: scaleX(0); transition: var(--transition); transform-origin: left;
+}
+.kurucu-card:hover {
+  background: rgba(255,255,255,0.09);
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+}
+.kurucu-card:hover::before { transform: scaleX(1); }
+
+.kurucu-avatar {
+  width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 20px;
+  background: linear-gradient(135deg, var(--green-500), var(--green-700));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 700; color: white;
+  border: 4px solid rgba(255,255,255,0.15);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.kurucu-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 4px;
+}
+.kurucu-title {
+  font-size: 0.75rem; color: var(--green-300); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px;
+}
+.kurucu-bio {
+  font-size: 0.85rem; color: rgba(255,255,255,0.65);
+  line-height: 1.75; margin-bottom: 20px;
+}
+.kurucu-vision {
+  font-size: 0.82rem; color: rgba(255,255,255,0.85);
+  font-style: italic; line-height: 1.7;
+  padding: 14px 16px; border-radius: var(--radius-sm);
+  background: rgba(76,184,92,0.12); border-left: 3px solid var(--green-400);
+  text-align: left;
+}
+.kurucu-vision::before { content: '"'; font-size: 1.5rem; color: var(--green-400); line-height: 0; vertical-align: -0.4em; margin-right: 4px; }
+
+/* ════════════════════════════════════════
+   EĞİTİM KADEMELERİ
+════════════════════════════════════════ */
+#kademeler { background: var(--gray-100); }
+.kademeler-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  margin-top: 60px;
+}
+.kademe-card {
+  background: white; border-radius: var(--radius-xl);
+  padding: 32px 24px; text-align: center;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200, #e5e7eb);
+  transition: var(--transition); position: relative; overflow: hidden;
+  cursor: default;
+}
+.kademe-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--green-500), var(--green-600));
+  opacity: 0; transition: var(--transition);
+}
+.kademe-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+}
+.kademe-card:hover::after { opacity: 1; }
+.kademe-card:hover .kademe-icon { background: rgba(255,255,255,0.2); }
+.kademe-card:hover .kademe-name,
+.kademe-card:hover .kademe-age,
+.kademe-card:hover .kademe-desc { color: white !important; }
+
+.kademe-icon {
+  width: 72px; height: 72px; border-radius: 22px; margin: 0 auto 20px;
+  background: var(--green-100); display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; transition: var(--transition);
+  position: relative; z-index: 1;
+}
+.kademe-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 700; color: var(--gray-900);
+  margin-bottom: 4px; transition: var(--transition);
+  position: relative; z-index: 1;
+}
+.kademe-age {
+  font-size: 0.72rem; color: var(--green-600); font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 14px; transition: var(--transition);
+  position: relative; z-index: 1;
+}
+.kademe-desc {
+  font-size: 0.83rem; color: var(--gray-500); line-height: 1.7;
+  transition: var(--transition);
+  position: relative; z-index: 1;
+}
+
+/* ════════════════════════════════════════
+   NEDEN YÖNTEM KOLEJİ
+════════════════════════════════════════ */
+#neden { background: white; }
+.neden-layout {
+  display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: center;
+  margin-top: 60px;
+}
+.neden-intro p { font-size: 0.95rem; color: var(--gray-600); line-height: 1.85; margin-top: 16px; }
+.neden-big-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 7rem; font-weight: 700; color: var(--green-100);
+  line-height: 1; margin-bottom: -20px;
+}
+.neden-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.neden-card {
+  background: var(--gray-100); border-radius: var(--radius-lg);
+  padding: 28px; border: 1px solid transparent; transition: var(--transition);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.neden-card:hover {
+  background: var(--green-50); border-color: var(--green-200, #a7d7b0);
+  transform: translateY(-4px); box-shadow: var(--shadow-md);
+}
+.neden-card-icon {
+  width: 52px; height: 52px; border-radius: 16px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--green-500), var(--green-600));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; box-shadow: 0 6px 16px rgba(46,156,67,0.3);
+}
+.neden-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--gray-900); }
+.neden-card p { font-size: 0.82rem; color: var(--gray-500); line-height: 1.7; }
+
+/* ════════════════════════════════════════
+   KAMPÜS YAŞAMI
+════════════════════════════════════════ */
+#kampus {
+  background: linear-gradient(160deg, var(--green-50) 0%, white 100%);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  gap: 16px; margin-top: 60px;
+}
+.gallery-item {
+  border-radius: var(--radius-lg); overflow: hidden;
+  position: relative; cursor: pointer;
+  transition: var(--transition);
+}
+.gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+.gallery-item:hover { transform: scale(0.98); box-shadow: var(--shadow-xl); }
+
+.gallery-ph {
+  width: 100%;
+  background: linear-gradient(135deg, var(--green-800), var(--green-600));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; color: white; padding: 40px 20px; min-height: 200px;
+  position: relative; overflow: hidden;
+}
+.gallery-ph::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent);
+}
+.gallery-item:first-child .gallery-ph { min-height: 400px; }
+.gallery-ph-icon { font-size: 2.5rem; position: relative; z-index: 1; }
+.gallery-ph h4 {
+  font-size: 0.9rem; font-weight: 700; color: white;
+  position: relative; z-index: 1;
+}
+
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(13,40,24,0.85) 0%, transparent 60%);
+  display: flex; align-items: flex-end; padding: 20px;
+  opacity: 0; transition: var(--transition);
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay-text { color: white; }
+.gallery-overlay-text strong { display: block; font-size: 1rem; font-weight: 700; }
+.gallery-overlay-text span { font-size: 0.78rem; opacity: 0.75; }
+
+/* ════════════════════════════════════════
+   BAŞARILAR BANNER
+════════════════════════════════════════ */
+.basari-banner {
+  background: linear-gradient(135deg, var(--green-700), var(--green-500));
+  padding: 64px 5%;
+}
+.basari-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 30px;
+  text-align: center;
+}
+.basari-item strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; font-weight: 700; color: white; line-height: 1;
+}
+.basari-item span {
+  font-size: 0.8rem; color: rgba(255,255,255,0.75); font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; margin-top: 6px; display: block;
+}
+.basari-divider {
+  width: 1px; background: rgba(255,255,255,0.2); margin: auto;
+}
+
+/* ════════════════════════════════════════
+   İLETİŞİM
+════════════════════════════════════════ */
+#iletisim { background: var(--gray-900); }
+#iletisim .overline { color: var(--green-400); }
+#iletisim .section-title { color: white; }
+#iletisim .section-desc { color: rgba(255,255,255,0.55); }
+
+.iletisim-grid {
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px;
+  margin-top: 60px; align-items: start;
+}
+
+.contact-info { display: flex; flex-direction: column; gap: 24px; }
+.contact-item {
+  display: flex; gap: 18px; align-items: flex-start;
+}
+.contact-icon {
+  width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+  background: rgba(46,156,67,0.15); border: 1px solid rgba(46,156,67,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-top: 2px;
+}
+.contact-item h4 {
+  font-size: 0.78rem; color: var(--green-400); font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px;
+}
+.contact-item p { font-size: 0.9rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+
+.map-placeholder {
+  margin-top: 28px; border-radius: var(--radius-lg); overflow: hidden;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  padding: 32px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px;
+  min-height: 180px; text-align: center;
+}
+.map-placeholder p { color: rgba(255,255,255,0.4); font-size: 0.82rem; }
+
+/* Contact form */
+.contact-form {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-xl); padding: 40px;
+}
+.contact-form h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 700; color: white; margin-bottom: 28px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-group label {
+  font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.55);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-sm); padding: 13px 16px;
+  color: white; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem;
+  outline: none; transition: var(--transition); resize: none;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--green-400);
+  background: rgba(46,156,67,0.08);
+  box-shadow: 0 0 0 3px rgba(46,156,67,0.12);
+}
+.form-group select option { background: var(--gray-800); color: white; }
+.form-submit {
+  width: 100%; padding: 15px; border: none; cursor: pointer;
+  background: linear-gradient(135deg, var(--green-500), var(--green-400));
+  color: white; border-radius: 50px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.95rem;
+  transition: var(--transition); margin-top: 8px;
+  box-shadow: 0 8px 24px rgba(46,156,67,0.35);
+}
+.form-submit:hover {
+  transform: translateY(-2px); box-shadow: 0 12px 32px rgba(46,156,67,0.5);
+}
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer {
+  background: var(--green-900);
+  padding: 40px 5%;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+}
+.footer-brand { display: flex; align-items: center; gap: 14px; }
+.footer-logo {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--green-500), var(--green-700));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: white;
+}
+.footer-brand-text strong { display: block; color: white; font-size: 0.95rem; font-weight: 700; }
+.footer-brand-text span { font-size: 0.72rem; color: rgba(255,255,255,0.4); }
+.footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.4); text-align: center; }
+.footer-copy strong { color: var(--green-400); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 0.8rem; color: rgba(255,255,255,0.4); transition: var(--transition); }
+.footer-links a:hover { color: var(--green-300); }
+
+/* ════════════════════════════════════════
+   SCROLL ANIMATIONS
+════════════════════════════════════════ */
+.fade-up {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-up.delay-1 { transition-delay: 0.1s; }
+.fade-up.delay-2 { transition-delay: 0.2s; }
+.fade-up.delay-3 { transition-delay: 0.3s; }
+.fade-up.delay-4 { transition-delay: 0.4s; }
+.fade-up.delay-5 { transition-delay: 0.5s; }
+
+/* ════════════════════════════════════════
+   MOBILE NAV MENU
+════════════════════════════════════════ */
+.mobile-menu {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 999;
+  background: var(--green-900);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.mobile-menu.open { opacity: 1; pointer-events: all; }
+.mobile-menu a {
+  font-size: 1.5rem; color: white; font-weight: 600;
+  padding: 12px 32px; border-radius: 10px;
+  transition: var(--transition);
+}
+.mobile-menu a:hover { background: rgba(255,255,255,0.1); color: var(--green-300); }
+.mobile-close {
+  position: absolute; top: 24px; right: 5%;
+  color: white; background: rgba(255,255,255,0.1);
+  border: none; border-radius: 10px; cursor: pointer;
+  width: 44px; height: 44px; font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.mobile-close:hover { background: rgba(255,255,255,0.2); }
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { display: none; }
+  .hakkinda-grid { grid-template-columns: 1fr; }
+  .kurucular-grid { grid-template-columns: 1fr 1fr; }
+  .kademeler-grid { grid-template-columns: 1fr 1fr; }
+  .neden-layout { grid-template-columns: 1fr; }
+  .basari-inner { grid-template-columns: 1fr 1fr; }
+  .iletisim-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+  .kurucular-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item:first-child { grid-column: span 2; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-inner { justify-content: center; text-align: center; }
+  .footer-links { justify-content: center; }
+  .neden-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .kademeler-grid { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .basari-inner { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item:first-child { grid-column: span 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#hero" onclick="closeMobile()">Ana Sayfa</a>
+  <a href="#hakkinda" onclick="closeMobile()">Hakkımızda</a>
+  <a href="#kurucular" onclick="closeMobile()">Kurucular</a>
+  <a href="#kademeler" onclick="closeMobile()">Kademeler</a>
+  <a href="#neden" onclick="closeMobile()">Neden Biz?</a>
+  <a href="#kampus" onclick="closeMobile()">Kampüs</a>
+  <a href="#iletisim" onclick="closeMobile()">İletişim</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo">YK</div>
+    <div>
+      <div class="nav-name">Yöntem Koleji</div>
+      <div class="nav-tagline">Konya • Eğitimde Öncü</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hakkinda">Hakkımızda</a></li>
+    <li><a href="#kurucular">Kurucular</a></li>
+    <li><a href="#kademeler">Kademeler</a></li>
+    <li><a href="#neden">Neden Biz?</a></li>
+    <li><a href="#kampus">Kampüs</a></li>
+    <li><a href="#iletisim" class="nav-cta">İletişim</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" onclick="openMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-shape-1"></div>
+  <div class="hero-shape-2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">📍 Konya, Türkiye — Kuruluş 2005</div>
+      <div class="hero-institution">Özel Eğitim Kurumu</div>
+      <h1 class="hero-title display">
+        Yöntem<br><span class="accent">Koleji</span>
+      </h1>
+      <p class="hero-desc">
+        Konya'nın köklü ve güvenilir eğitim kurumu olarak anaokulu'ndan liseye kadar her kademede öğrencilerimizi geleceğe hazırlıyoruz. Modern pedagoji, değer odaklı eğitim ve sınır tanımayan bir akademik vizyon.
+      </p>
+      <div class="hero-btns">
+        <a href="#hakkinda" class="btn-primary">
+          Daha Fazla Keşfet
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="#iletisim" class="btn-secondary">
+          Bize Ulaşın
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">19</span>
+          <span class="hero-stat-lbl">Yıllık Deneyim</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">2400</span>
+          <span class="hero-stat-lbl">Mezun Öğrenci</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">%94</span>
+          <span class="hero-stat-lbl">Üniversite Yerleşme</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-icon">🎓</div>
+        <h4>Akademik Mükemmellik</h4>
+        <p>Türkiye'nin en başarılı üniversitelerine her yıl yüzlerce mezun gönderiyoruz.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🌍</div>
+        <h4>Küresel Bakış Açısı</h4>
+        <p>Uluslararası müfredat standartları ve yabancı dil eğitimiyle küresel rekabete hazır bireyler yetiştiriyoruz.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🔬</div>
+        <h4>Teknoloji Kampüsü</h4>
+        <p>Tam donanımlı STEM laboratuvarları, dijital sınıflar ve kodlama atölyeleriyle geleceğin mesleklerine zemin hazırlıyoruz.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-cut"></div>
+</section>
+
+<!-- ═══ OKUL HAKKINDA ═══ -->
+<div id="hakkinda" class="section-full" style="background:white; padding:100px 5%;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="hakkinda-grid">
+      <div class="hakkinda-img-wrap fade-up">
+        <div class="hakkinda-img-main">
+          <div class="img-placeholder">
+            <div class="ph-icon">🏫</div>
+            <span>Yöntem Koleji Ana Kampüsü<br>Konya</span>
+          </div>
+        </div>
+        <div class="hakkinda-badge-float">
+          <div class="circle">🏆</div>
+          <div>
+            <strong>2005'ten Bu Yana</strong>
+            <span>Konya'nın Güvenilir Okulu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hakkinda-content">
+        <div class="fade-up">
+          <div class="overline">Okul Hakkında</div>
+          <h2 class="section-title" style="margin-top:12px;">Eğitimde <em style="color:var(--green-600);font-style:italic;">Fark Yaratan</em> Bir Kurum</h2>
+        </div>
+        <p class="fade-up delay-1">
+          Yöntem Koleji, 2005 yılında Konya'nın eğitim dünyasında köklü bir değişim yaratma misyonuyla kurulmuştur. Kuruluşumuzdan bu yana binlerce öğrenciye yalnızca akademik bilgi değil; eleştirel düşünce, empati, özgüven ve sosyal sorumluluk gibi yaşam becerileri de kazandırdık.
+        </p>
+        <p class="fade-up delay-2">
+          Öğrenci odaklı eğitim felsefemiz doğrultusunda her bireyin farklı öğrenme temposunu ve stilini gözetiyoruz. Deneyimli ve alanında uzman öğretmen kadromuz, güncel pedagojik yöntemler kullanarak öğrencilerimizin potansiyelini en üst düzeye çıkarmayı hedefliyor. Sınıf mevcutlarımız bilinçli şekilde düşük tutularak her öğrenciye bireysel ilgi sağlanıyor.
+        </p>
+        <p class="fade-up delay-3">
+          Akademik başarının yanında kültürel, sanatsal ve sportif etkinliklerle öğrencilerimizin çok boyutlu gelişimine katkı sunuyoruz. Güçlü disiplin anlayışımız ve şeffaf iletişim politikamızla ailelerimizle el ele, güçlü bir eğitim ortaklığı kuruyoruz.
+        </p>
+
+        <div class="hakkinda-pillars fade-up delay-4">
+          <div class="pillar">
+            <div class="pillar-icon">🎯</div>
+            <div>
+              <h4>Hedef Odaklı</h4>
+              <p>Her öğrenci için bireysel akademik hedefler belirlenir</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">💡</div>
+            <div>
+              <h4>Yenilikçi Yöntemler</h4>
+              <p>Proje tabanlı, oyun destekli ve STEM odaklı eğitim</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🤝</div>
+            <div>
+              <h4>Aile Ortaklığı</h4>
+              <p>Şeffaf iletişim ve düzenli veli katılımı</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🌱</div>
+            <div>
+              <h4>Değer Eğitimi</h4>
+              <p>Etik, saygı ve sorumluluk bilinciyle yetiştirme</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ KURUCULAR ═══ -->
+<div id="kurucular" class="section-full" style="background:linear-gradient(160deg,#0d2818 0%,#14401e 60%,#1a3a20 100%);padding:100px 5%;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-center">
+      <div class="overline fade-up">Liderlik</div>
+      <h2 class="section-title fade-up delay-1" style="color:white;margin-top:12px;">Kurucularımız</h2>
+      <p class="section-desc fade-up delay-2" style="color:rgba(255,255,255,0.55);margin:0 auto;">
+        Yöntem Koleji'ni hayata geçiren ve eğitim vizyonunu şekillendiren öncü isimler
+      </p>
+    </div>
+
+    <div class="kurucular-grid">
+      <div class="kurucu-card fade-up delay-1">
+        <div class="kurucu-avatar">AY</div>
+        <div class="kurucu-name">Prof. Dr. Ahmet Yıldırım</div>
+        <div class="kurucu-title">Kurucu Genel Müdür</div>
+        <p class="kurucu-bio">
+          Ankara Üniversitesi Eğitim Bilimleri bölümünden doktora derecesiyle mezun olan Prof. Dr. Yıldırım, Millî Eğitim Bakanlığı'nda 15 yıl görev yapmıştır. Türkiye'de özel eğitim sisteminin gelişiminde öncü rol üstlenmiştir.
+        </p>
+        <div class="kurucu-vision">
+          Eğitim, çocuğa bilgi yüklemek değil; içindeki ışığı keşfettirmektir. Yöntem Koleji bu inançla kuruldu.
+        </div>
+      </div>
+
+      <div class="kurucu-card fade-up delay-2">
+        <div class="kurucu-avatar" style="background:linear-gradient(135deg,#c9a84c,#e8c97e);">ZK</div>
+        <div class="kurucu-name">Dr. Zeynep Kaya</div>
+        <div class="kurucu-title">Kurucu Eğitim Direktörü</div>
+        <p class="kurucu-bio">
+          Orta Doğu Teknik Üniversitesi mezunu olan Dr. Kaya, İngiltere'de pedagoji üzerine yüksek lisans yapmıştır. Çocuk psikolojisi ve erken çocukluk eğitimi alanında 20 yılı aşkın deneyime sahiptir.
+        </p>
+        <div class="kurucu-vision">
+          Her çocuk özeldir, her çocuk başarabilir. Görevimiz o başarının önündeki engelleri kaldırmaktır.
+        </div>
+      </div>
+
+      <div class="kurucu-card fade-up delay-3">
+        <div class="kurucu-avatar" style="background:linear-gradient(135deg,#1565c0,#1e88e5);">MÖ</div>
+        <div class="kurucu-name">Murat Öztürk</div>
+        <div class="kurucu-title">Kurucu İdari Direktör</div>
+        <p class="kurucu-bio">
+          Selçuk Üniversitesi İşletme mezunu olan Öztürk, eğitim kurumu yönetimi konusunda uzmanlaşmış ve Türkiye'nin çeşitli şehirlerinde 10'dan fazla eğitim projesi yönetmiştir.
+        </p>
+        <div class="kurucu-vision">
+          Kaliteli eğitim lüks değil, haktır. Amacımız Konya'nın her çocuğuna en iyi fırsatları sunmaktır.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EĞİTİM KADEMELERİ ═══ -->
+<div id="kademeler" class="section-full" style="background:var(--gray-100,#f3f4f6);padding:100px 5%;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-center">
+      <div class="overline fade-up">Eğitim Yolculuğu</div>
+      <h2 class="section-title fade-up delay-1" style="margin-top:12px;">Eğitim Kademelerimiz</h2>
+      <p class="section-desc fade-up delay-2" style="margin:0 auto;">
+        Anaokul'undan liseye uzanan bütünleşik eğitim sistemimizle öğrencilerimize kesintisiz bir gelişim ortamı sunuyoruz
+      </p>
+    </div>
+
+    <div class="kademeler-grid">
+      <div class="kademe-card fade-up delay-1">
+        <div class="kademe-icon">🌸</div>
+        <div class="kademe-name">Anaokulu</div>
+        <div class="kademe-age">3 – 6 Yaş</div>
+        <p class="kademe-desc">Oyun temelli keşif ortamında çocuğun sosyal, duygusal ve bilişsel gelişimi desteklenir. Montessori ilhamlı atölyeler ve etkinlik köşeleri ile merak duygusu beslenir.</p>
+      </div>
+      <div class="kademe-card fade-up delay-2">
+        <div class="kademe-icon">📚</div>
+        <div class="kademe-name">İlkokul</div>
+        <div class="kademe-age">7 – 10 Yaş</div>
+        <p class="kademe-desc">Okuma-yazma ve temel sayısal becerilerden STEM etkinliklerine kadar geniş bir müfredatla güçlü akademik temeller atılır. Küçük sınıf mevcutlarıyla bireysel takip sağlanır.</p>
+      </div>
+      <div class="kademe-card fade-up delay-3">
+        <div class="kademe-icon">🔭</div>
+        <div class="kademe-name">Ortaokul</div>
+        <div class="kademe-age">11 – 14 Yaş</div>
+        <p class="kademe-desc">Eleştirel düşünme, araştırma becerileri ve proje geliştirme merkeze alınır. LGS hazırlık programları, kulüp etkinlikleri ve yabancı dil yoğunlaştırma ile bütüncül gelişim hedeflenir.</p>
+      </div>
+      <div class="kademe-card fade-up delay-4">
+        <div class="kademe-icon">🎓</div>
+        <div class="kademe-name">Anadolu Lisesi</div>
+        <div class="kademe-age">15 – 18 Yaş</div>
+        <p class="kademe-desc">YKS odaklı yoğun müfredatın yanı sıra kariyer rehberliği, üniversite hazırlık programları ve uluslararası sertifikalar sunulur. %94 üniversite yerleşme başarısıyla öne çıkarız.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NEDEN YÖNTEM KOLEJİ ═══ -->
+<div id="neden" class="section-full" style="background:white;padding:100px 5%;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="neden-layout">
+      <div class="neden-intro fade-up">
+        <div class="overline">Fark Yaratan Seçim</div>
+        <div class="neden-big-num">05</div>
+        <h2 class="section-title" style="margin-top:0;">Neden <em style="color:var(--green-600);font-style:italic;">Yöntem</em> Koleji?</h2>
+        <p>Binlerce ailenin güvendiği, yüzlerce öğrencinin hayallerine kavuştuğu bir okul. İşte farkımızı yaratan beş temel güç:</p>
+      </div>
+
+      <div class="neden-grid">
+        <div class="neden-card fade-up delay-1">
+          <div class="neden-card-icon">🖥️</div>
+          <h3>Modern Eğitim Sistemi</h3>
+          <p>Akıllı tahta, tablet destekli dersler, LMS (öğrenme yönetim sistemi) ve dijital portfolyo uygulamalarıyla eğitim teknolojisinin en ileri noktasındayız.</p>
+        </div>
+        <div class="neden-card fade-up delay-2">
+          <div class="neden-card-icon">👩‍🏫</div>
+          <h3>Deneyimli Öğretmen Kadrosu</h3>
+          <p>Ortalama 12 yıllık deneyime sahip, alanında uzman ve sürekli eğitim alan 80'den fazla öğretmenimizle öğrencilerimizin yanındayız.</p>
+        </div>
+        <div class="neden-card fade-up delay-3">
+          <div class="neden-card-icon">📈</div>
+          <h3>Güçlü Akademik Program</h3>
+          <p>YKS, LGS ve Olimpiyat hazırlık programları; zenginleştirilmiş ders içerikleri ve düzenli deneme sınavları sistemiyle üst düzey akademik başarı hedefliyoruz.</p>
+        </div>
+        <div class="neden-card fade-up delay-4">
+          <div class="neden-card-icon">🎭</div>
+          <h3>Sosyal ve Kültürel Etkinlikler</h3>
+          <p>Tiyatro, müzik, resim, satranç, robotik ve 20'den fazla kulüple öğrencilerin yeteneklerini keşfedip geliştirmeleri için zengin bir ortam sunuyoruz.</p>
+        </div>
+        <div class="neden-card fade-up delay-5" style="grid-column:span 2;">
+          <div style="display:flex;gap:20px;align-items:flex-start;">
+            <div class="neden-card-icon" style="flex-shrink:0;">🔬</div>
+            <div>
+              <h3>Teknoloji Destekli Eğitim & STEM Laboratuvarları</h3>
+              <p>Fizik, kimya, biyoloji laboratuvarları, kodlama atölyesi, 3D yazıcı merkezi ve yapay zeka eğitim programlarıyla öğrencilerimizi 21. yüzyılın mesleklerine hazırlıyoruz. Bilime dokunarak öğreniyorlar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BAŞARILAR BANNER ═══ -->
+<div class="basari-banner">
+  <div class="basari-inner">
+    <div class="basari-item fade-up">
+      <strong>94%</strong>
+      <span>Üniversite Yerleşme Oranı</span>
+    </div>
+    <div class="basari-item fade-up delay-1">
+      <strong>2400+</strong>
+      <span>Toplam Mezun</span>
+    </div>
+    <div class="basari-item fade-up delay-2">
+      <strong>80+</strong>
+      <span>Uzman Öğretmen</span>
+    </div>
+    <div class="basari-item fade-up delay-3">
+      <strong>20+</strong>
+      <span>Kulüp & Etkinlik</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ KAMPÜS YAŞAMI ═══ -->
+<div id="kampus" class="section-full" style="background:linear-gradient(160deg,var(--green-50,#f2faf4) 0%,white 100%);padding:100px 5%;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-center">
+      <div class="overline fade-up">Mekan ve Yaşam</div>
+      <h2 class="section-title fade-up delay-1" style="margin-top:12px;">Kampüs Yaşamı</h2>
+      <p class="section-desc fade-up delay-2" style="margin:0 auto;">
+        Modern ve güvenli kampüsümüzde öğrencilerimiz hem öğreniyor hem de hayatın tadını çıkarıyor
+      </p>
+    </div>
+
+    <div class="gallery-grid fade-up" style="margin-top:60px;">
+      <div class="gallery-item">
+        <div class="gallery-ph" style="background:linear-gradient(135deg,#1a5c28,#2e9c43);">
+          <div class="gallery-ph-icon">🏫</div>
+          <h4>Ana Bina & Derslikler</h4>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-text">
+            <strong>Modern Derslikler</strong>
+            <span>Akıllı tahtalı, klimatize, aydınlık sınıflar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item fade-up delay-1">
+        <div class="gallery-ph" style="background:linear-gradient(135deg,#0d3b6e,#1565c0);">
+          <div class="gallery-ph-icon">🔬</div>
+          <h4>STEM Laboratuvarları</h4>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-text">
+            <strong>Bilim Laboratuvarları</strong>
+            <span>Fizik, kimya, biyoloji & robotik</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item fade-up delay-2">
+        <div class="gallery-ph" style="background:linear-gradient(135deg,#6a1010,#c62828);">
+          <div class="gallery-ph-icon">⚽</div>
+          <h4>Spor Alanları</h4>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-text">
+            <strong>Spor Tesisleri</strong>
+            <span>Kapalı spor salonu, futbol & basketbol sahası</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item fade-up delay-3">
+        <div class="gallery-ph" style="background:linear-gradient(135deg,#4a148c,#7b1fa2);">
+          <div class="gallery-ph-icon">📖</div>
+          <h4>Kütüphane</h4>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-text">
+            <strong>Dijital Kütüphane</strong>
+            <span>15.000+ kitap, e-kaynak erişimi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item fade-up delay-4">
+        <div class="gallery-ph" style="background:linear-gradient(135deg,#e65100,#ff8f00);">
+          <div class="gallery-ph-icon">🎭</div>
+          <h4>Etkinlikler & Konferanslar</h4>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-text">
+            <strong>Çok Amaçlı Salon</strong>
+            <span>Tiyatro, konser ve mezuniyet törenleri</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ İLETİŞİM ═══ -->
+<div id="iletisim" class="section-full" style="background:var(--gray-900,#111827);padding:100px 5%;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-center">
+      <div class="overline fade-up">Bize Ulaşın</div>
+      <h2 class="section-title fade-up delay-1" style="color:white;margin-top:12px;">İletişim</h2>
+      <p class="section-desc fade-up delay-2" style="color:rgba(255,255,255,0.55);margin:0 auto;">
+        Kayıt, bilgi veya ziyaret için bizimle iletişime geçin. Size en kısa sürede dönüş yapacağız.
+      </p>
+    </div>
+
+    <div class="iletisim-grid">
+      <div class="contact-info fade-up delay-1">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Adres</h4>
+            <p>Yöntem Koleji Eğitim Kampüsü<br>Selçuklu Mahallesi, Eğitim Caddesi No:42<br>Selçuklu / Konya — 42060</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Telefon</h4>
+            <p>+90 332 000 00 00<br><span style="font-size:0.8rem;opacity:0.6;">Hafta içi 08:00 – 17:00</span></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>E-Posta</h4>
+            <p>info@yontemkoleji.k12.tr<br>kayit@yontemkoleji.k12.tr</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <h4>Web Sitesi</h4>
+            <p>www.yontemkoleji.k12.tr</p>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <span style="font-size:3rem;">🗺️</span>
+          <p>Konya — Selçuklu İlçesi<br>Google Harita entegrasyonu için API anahtarı gereklidir</p>
+        </div>
+      </div>
+
+      <div class="contact-form fade-up delay-2">
+        <h3>Bize Mesaj Gönderin</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ad</label>
+            <input type="text" placeholder="Adınız">
+          </div>
+          <div class="form-group">
+            <label>Soyad</label>
+            <input type="text" placeholder="Soyadınız">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>E-Posta</label>
+            <input type="email" placeholder="ornek@email.com">
+          </div>
+          <div class="form-group">
+            <label>Telefon</label>
+            <input type="tel" placeholder="+90 5XX XXX XXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>İlgilendiğiniz Kademe</label>
+          <select>
+            <option value="" disabled selected>Seçiniz...</option>
+            <option>Anaokulu (3-6 Yaş)</option>
+            <option>İlkokul (7-10 Yaş)</option>
+            <option>Ortaokul (11-14 Yaş)</option>
+            <option>Anadolu Lisesi (15-18 Yaş)</option>
+            <option>Genel Bilgi</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mesajınız</label>
+          <textarea rows="4" placeholder="Kayıt koşulları, kampüs ziyareti veya diğer sorularınız için yazabilirsiniz..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit(this)">
+          Mesajı Gönder →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">YK</div>
+      <div class="footer-brand-text">
+        <strong>Yöntem Koleji</strong>
+        <span>Konya, Türkiye — Est. 2005</span>
+      </div>
+    </div>
+    <div class="footer-copy">
+      © 2024 <strong>Yöntem Koleji</strong> | Eğitimde Kalite ve Güven<br>
+      <span style="font-size:0.72rem;opacity:0.6;margin-top:4px;display:block;">Tüm hakları saklıdır. Bu site eğitim amaçlı hazırlanmıştır.</span>
+    </div>
+    <div class="footer-links">
+      <a href="#hakkinda">Hakkımızda</a>
+      <a href="#kademeler">Kademeler</a>
+      <a href="#iletisim">İletişim</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════
+   NAVBAR SCROLL EFFECT
+═══════════════════════════════════ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id], div[id]');
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.style.background = '';
+    a.style.color = '';
+    if (a.getAttribute('href') === '#' + current) {
+      a.style.background = 'rgba(76,184,92,0.2)';
+      a.style.color = '#76cc87';
+    }
+  });
+});
+
+/* ═══════════════════════════════════
+   MOBILE MENU
+═══════════════════════════════════ */
+function openMobile() {
+  document.getElementById('mobileMenu').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('mobileClose').addEventListener('click', closeMobile);
+
+/* ═══════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => revealObserver.observe(el));
+
+/* ═══════════════════════════════════
+   COUNTER ANIMATION
+═══════════════════════════════════ */
+function animateCounter(el, target, suffix = '') {
+  let start = 0;
+  const duration = 1800;
+  const step = (timestamp) => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const val = Math.floor(eased * target);
+    el.textContent = val.toLocaleString('tr') + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const nums = entry.target.querySelectorAll('.hero-stat-num');
+      nums[0] && animateCounter(nums[0], 19, '');
+      nums[1] && animateCounter(nums[1], 2400, '');
+      if (nums[2]) { nums[2].textContent = '%94'; }
+      statsObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+const statsEl = document.querySelector('.hero-stats');
+if (statsEl) statsObserver.observe(statsEl);
+
+// Basari banner counters
+const basariObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const items = entry.target.querySelectorAll('.basari-item strong');
+    if (items[0]) { setTimeout(() => animateCounter(items[0], 94, '%'), 0); }
+    if (items[1]) { setTimeout(() => animateCounter(items[1], 2400, '+'), 100); }
+    if (items[2]) { setTimeout(() => animateCounter(items[2], 80, '+'), 200); }
+    if (items[3]) { setTimeout(() => animateCounter(items[3], 20, '+'), 300); }
+    basariObserver.unobserve(entry.target);
+  });
+}, { threshold: 0.4 });
+
+const basariBanner = document.querySelector('.basari-inner');
+if (basariBanner) basariObserver.observe(basariBanner);
+
+/* ═══════════════════════════════════
+   FORM SUBMIT
+═══════════════════════════════════ */
+function handleSubmit(btn) {
+  const original = btn.textContent;
+  btn.textContent = '⏳ Gönderiliyor...';
+  btn.disabled = true;
+  btn.style.opacity = '0.7';
+  setTimeout(() => {
+    btn.textContent = '✅ Mesajınız Alındı!';
+    btn.style.background = 'linear-gradient(135deg, #1b5e20, #2e7d32)';
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btn.style.background = '';
+    }, 3500);
+  }, 1500);
+}
+
+/* ═══════════════════════════════════
+   SMOOTH PARALLAX ON HERO BG
+═══════════════════════════════════ */
+const heroBg = document.querySelector('.hero-bg');
+window.addEventListener('scroll', () => {
+  if (window.scrollY < window.innerHeight) {
+    heroBg.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+  }
+}, { passive: true });
+</script>
+</body>
+</html>
